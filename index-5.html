@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurelle — Wear Gold. Feel Golden.</title>
+<meta name="description" content="Aurelle — trendy, affordable Gen Z clothing and accessories, plus a free built-in QR code generator.">
+<meta property="og:title" content="Aurelle — Wear Gold. Feel Golden.">
+<meta property="og:description" content="Trendy, affordable Gen Z clothing and accessories, plus a free QR Studio.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23ffffff%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23b8912f%22 font-family=%22Georgia,serif%22>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --white:#ffffff;
+    --ivory:#fbf8f2;
+    --gold:#b8912f;
+    --gold-deep:#8a6a1c;
+    --gold-soft:#e9d9ab;
+    --ink:#1c1a14;
+    --ink-soft:#6b6455;
+    --line:#e9e3d3;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--gold-soft);}
+
+  /* focus visibility */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:2px solid var(--gold-deep);
+    outline-offset:3px;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    background:var(--ink);
+    color:var(--gold-soft);
+    font-size:12px;
+    letter-spacing:.08em;
+    text-align:center;
+    padding:8px 12px;
+    text-transform:uppercase;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;
+    max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:600;
+    letter-spacing:.02em;
+    display:flex;align-items:baseline;gap:2px;
+  }
+  .logo em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .navlinks{display:flex;gap:36px;font-size:14px;font-weight:600;letter-spacing:.02em;}
+  .navlinks a{position:relative;padding:4px 0;}
+  .navlinks a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--ink);
+    padding:10px 20px;font-size:13px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;
+    transition:.25s ease;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--white);}
+  .burger{display:none;font-size:24px;background:none;border:none;cursor:pointer;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:96px 32px 110px;
+    text-align:center;
+    overflow:hidden;
+    background:
+      radial-gradient(60% 50% at 50% 0%, #fdf7e9 0%, var(--white) 70%);
+  }
+  .hero .eyebrow{
+    font-size:12px;letter-spacing:.25em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:700;margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(42px,7vw,84px);
+    font-weight:500;
+    line-height:1.02;
+    letter-spacing:-.01em;
+    max-width:900px;margin:0 auto;
+  }
+  .hero h1 .it{font-style:italic;color:var(--gold);}
+  .hero p{
+    max-width:520px;margin:26px auto 40px;
+    color:var(--ink-soft);font-size:17px;
+  }
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:15px 32px;font-size:13px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;
+    border-radius:var(--radius);
+    transition:.25s ease;cursor:pointer;border:1px solid var(--ink);
+  }
+  .btn-gold{background:var(--gold);border-color:var(--gold);color:var(--white);}
+  .btn-gold:hover{background:var(--gold-deep);border-color:var(--gold-deep);}
+  .btn-outline{background:transparent;color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--white);}
+
+  .hero-strip{
+    margin-top:70px;
+    display:flex;justify-content:center;gap:56px;flex-wrap:wrap;
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);
+    border-top:1px solid var(--line);padding-top:28px;
+    max-width:900px;margin-left:auto;margin-right:auto;
+  }
+  .hero-strip b{color:var(--ink);font-family:'Fraunces',serif;font-size:15px;display:block;font-weight:600;text-transform:none;letter-spacing:0;margin-bottom:2px;}
+
+  /* ---------- section shell ---------- */
+  section{padding:100px 0;}
+  .section-head{text-align:center;max-width:620px;margin:0 auto 60px;}
+  .section-head .eyebrow{
+    font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-deep);
+    font-weight:700;margin-bottom:16px;
+  }
+  .section-head h2{font-size:clamp(30px,4vw,46px);font-weight:500;letter-spacing:-.01em;}
+  .section-head p{color:var(--ink-soft);margin-top:16px;font-size:16px;}
+
+  /* ---------- categories ---------- */
+  .cat-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+    background:var(--line);
+  }
+  .cat-card{
+    background:var(--white);position:relative;aspect-ratio:3/4;overflow:hidden;
+    cursor:pointer;
+  }
+  .cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .cat-card:hover img{transform:scale(1.06);}
+  .cat-card .tag{
+    position:absolute;left:18px;bottom:18px;color:var(--white);
+    font-family:'Fraunces',serif;font-size:22px;font-weight:500;
+    z-index:2;
+  }
+  .cat-card .count{
+    position:absolute;left:18px;bottom:-2px;transform:translateY(30px);
+    color:var(--gold-soft);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    z-index:2;opacity:0;transition:.3s ease;
+  }
+  .cat-card:hover .count{opacity:1;transform:translateY(0);bottom:-6px;}
+  .cat-card::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(10,8,4,.75) 10%, rgba(10,8,4,0) 55%);
+    z-index:1;
+  }
+
+  /* ---------- product grid ---------- */
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+  .prod-card{cursor:pointer;}
+  .prod-img{
+    position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ivory);margin-bottom:14px;
+  }
+  .prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .prod-card:hover .prod-img img{transform:scale(1.05);}
+  .badge{
+    position:absolute;top:12px;left:12px;background:var(--white);
+    font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
+    padding:6px 10px;color:var(--gold-deep);
+  }
+  .prod-name{font-size:15px;font-weight:600;}
+  .prod-cat{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .prod-price{margin-top:8px;font-size:14px;font-weight:700;}
+  .prod-price .was{color:var(--ink-soft);text-decoration:line-through;font-weight:500;margin-right:8px;}
+  .center-cta{text-align:center;margin-top:56px;}
+
+  /* ---------- QR TOOL (signature) ---------- */
+  .qr-section{
+    background:var(--ink);
+    color:var(--white);
+    position:relative;
+  }
+  .qr-section::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(50% 60% at 15% 10%, rgba(184,145,47,.18), transparent 60%),
+      radial-gradient(45% 50% at 90% 90%, rgba(184,145,47,.14), transparent 60%);
+    pointer-events:none;
+  }
+  .qr-section .section-head p{color:#c9c2ac;}
+  .qr-section .section-head .eyebrow{color:var(--gold-soft);}
+  .qr-shell{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1fr 1.1fr;gap:0;
+    background:#252017;
+    border:1px solid #3a3327;
+    max-width:1000px;margin:0 auto;
+  }
+  .qr-controls{padding:48px;border-right:1px solid #3a3327;}
+  .qr-controls label{
+    display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold-soft);font-weight:700;margin-bottom:8px;margin-top:22px;
+  }
+  .qr-controls label:first-child{margin-top:0;}
+  .qr-tabs{display:flex;gap:0;border:1px solid #4a4231;margin-bottom:4px;}
+  .qr-tab{
+    flex:1;text-align:center;padding:10px 6px;font-size:12px;font-weight:700;
+    letter-spacing:.04em;cursor:pointer;color:#c9c2ac;background:transparent;border:none;
+    font-family:'Manrope',sans-serif;
+  }
+  .qr-tab.active{background:var(--gold);color:var(--ink);}
+  input[type=text],input[type=url],select{
+    width:100%;padding:13px 14px;background:#1c1810;border:1px solid #4a4231;
+    color:var(--white);font-family:'Manrope',sans-serif;font-size:14px;border-radius:var(--radius);
+  }
+  input[type=text]::placeholder{color:#7a715a;}
+  .qr-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .color-input{display:flex;align-items:center;gap:10px;border:1px solid #4a4231;padding:8px 12px;background:#1c1810;}
+  .color-input input[type=color]{
+    width:30px;height:30px;border:none;background:none;padding:0;cursor:pointer;
+  }
+  .color-input span{font-size:13px;color:#c9c2ac;}
+  .qr-generate{
+    margin-top:30px;width:100%;background:var(--gold);color:var(--ink);border:none;
+    padding:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;
+    cursor:pointer;transition:.2s ease;
+  }
+  .qr-generate:hover{background:var(--gold-soft);}
+  .qr-hint{font-size:12px;color:#7a715a;margin-top:14px;line-height:1.6;}
+
+  .qr-preview{
+    padding:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:24px;
+  }
+  .qr-card{
+    background:var(--white);padding:22px 22px 18px;
+    box-shadow:0 30px 60px rgba(0,0,0,.45);
+    text-align:center;width:270px;
+  }
+  #qrcode{display:flex;align-items:center;justify-content:center;min-height:180px;}
+  #qrcode img,#qrcode canvas{margin:0 auto;}
+  .qr-card .qr-brand{
+    font-family:'Fraunces',serif;font-weight:600;font-size:13px;letter-spacing:.04em;
+    color:var(--ink);margin-top:12px;
+  }
+  .qr-card .qr-brand em{font-style:normal;color:var(--gold-deep);}
+  .qr-actions{display:flex;gap:12px;}
+  .qr-actions button{
+    background:transparent;border:1px solid #4a4231;color:var(--white);
+    padding:11px 20px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;transition:.2s ease;
+  }
+  .qr-actions button:hover{border-color:var(--gold);color:var(--gold-soft);}
+  .qr-empty{color:#7a715a;font-size:13px;text-align:center;max-width:200px;}
+
+  /* ---------- perks ---------- */
+  .perks{background:var(--ivory);}
+  .perk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .perk{background:var(--ivory);padding:44px 38px;}
+  .perk .num{
+    font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:15px;margin-bottom:16px;
+  }
+  .perk h3{font-size:19px;font-weight:600;margin-bottom:10px;}
+  .perk p{color:var(--ink-soft);font-size:14px;}
+
+  /* ---------- lookbook / editorial ---------- */
+  .editorial{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px;}
+  .editorial img{width:100%;aspect-ratio:4/5;object-fit:cover;}
+  .editorial .eyebrow{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:18px;}
+  .editorial h2{font-size:clamp(28px,3.4vw,40px);font-weight:500;line-height:1.15;margin-bottom:20px;}
+  .editorial p{color:var(--ink-soft);margin-bottom:28px;}
+
+  /* ---------- newsletter ---------- */
+  .newsletter{
+    background:var(--ink);color:var(--white);text-align:center;padding:90px 32px;
+  }
+  .newsletter h2{font-size:clamp(28px,4vw,42px);font-weight:500;margin-bottom:14px;}
+  .newsletter p{color:#c9c2ac;margin-bottom:34px;}
+  .news-form{display:flex;max-width:440px;margin:0 auto;border:1px solid #4a4231;}
+  .news-form input{
+    flex:1;background:transparent;border:none;padding:16px 18px;color:var(--white);font-family:'Manrope',sans-serif;
+  }
+  .news-form input::placeholder{color:#7a715a;}
+  .news-form button{
+    background:var(--gold);color:var(--ink);border:none;padding:0 26px;font-weight:800;
+    letter-spacing:.05em;text-transform:uppercase;font-size:12px;cursor:pointer;
+  }
+  .news-form button:hover{background:var(--gold-soft);}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--white);border-top:1px solid var(--line);padding:64px 32px 28px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px;}
+  .foot-logo{font-family:'Fraunces',serif;font-size:24px;font-weight:600;margin-bottom:14px;}
+  .foot-logo em{font-style:normal;color:var(--gold);}
+  .foot-grid p{color:var(--ink-soft);font-size:14px;max-width:260px;}
+  .foot-col h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;color:var(--ink-soft);}
+  .foot-col a{display:block;font-size:14px;margin-bottom:12px;color:var(--ink);}
+  .foot-col a:hover{color:var(--gold-deep);}
+  .foot-bottom{
+    border-top:1px solid var(--line);padding-top:24px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    font-size:12px;color:var(--ink-soft);
+  }
+  .foot-social{display:flex;gap:18px;}
+
+  @media(max-width:900px){
+    .navlinks{display:none;}
+    .burger{display:block;}
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .prod-grid{grid-template-columns:repeat(2,1fr);}
+    .qr-shell{grid-template-columns:1fr;}
+    .qr-controls{border-right:none;border-bottom:1px solid #3a3327;}
+    .perk-grid{grid-template-columns:1fr;}
+    .editorial{grid-template-columns:1fr;gap:32px;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:520px){
+    .prod-grid{grid-template-columns:1fr 1fr;gap:16px;}
+    .qr-row{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    section{padding:70px 0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Free shipping over ₹1499 · New drops every friday · Student discount 10% off</div>
+
+<header>
+  <div class="nav">
+    <div class="logo">AUR<em>ELLE</em></div>
+    <nav class="navlinks">
+      <a href="#shop">Shop</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#qr-tool">QR Studio</a>
+      <a href="#perks">Perks</a>
+    </nav>
+    <a href="#shop" class="nav-cta">Shop New In</a>
+    <button class="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Genz fashion, dipped in gold</div>
+    <h1>Clothes that hit different, <span class="it">priced right.</span></h1>
+    <p>Trendy fits, statement accessories and everyday staples for girls who want to look expensive without spending like it. New drops weekly.</p>
+    <div class="hero-ctas">
+      <a href="#shop" class="btn btn-gold">Shop the Edit</a>
+      <a href="#qr-tool" class="btn btn-outline">Try QR Studio</a>
+    </div>
+    <div class="hero-strip">
+      <div><b>500+</b>styles live</div>
+      <div><b>₹399</b>starting price</div>
+      <div><b>48hr</b>dispatch</div>
+      <div><b>4.8★</b>from 12k reviews</div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Shop by category</div>
+      <h2>Find your fit</h2>
+      <p>From late-night dorm fits to golden-hour outfit checks — it's all here.</p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80" alt="Tops and crop tops">
+      <div class="tag">Tops</div>
+      <div class="count">120 styles</div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&q=80" alt="Dresses">
+      <div class="tag">Dresses</div>
+      <div class="count">86 styles</div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1475178626620-a4d074967452?w=600&q=80" alt="Denim and bottoms">
+      <div class="tag">Denim</div>
+      <div class="count">64 styles</div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&q=80" alt="Accessories">
+      <div class="tag">Accessories</div>
+      <div class="count">150 styles</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Trending now</div>
+      <h2>This week's it-pieces</h2>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-img">
+          <span class="badge">Bestseller</span>
+          <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&q=80" alt="Corset top">
+        </div>
+        <div class="prod-name">Gilded Corset Top</div>
+        <div class="prod-cat">Tops</div>
+        <div class="prod-price"><span class="was">₹1299</span>₹799</div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          <span class="badge">New</span>
+          <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=80" alt="Slip dress">
+        </div>
+        <div class="prod-name">Honey Slip Dress</div>
+        <div class="prod-cat">Dresses</div>
+        <div class="prod-price">₹1199</div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&q=80" alt="Wide leg jeans">
+        </div>
+        <div class="prod-name">Baggy Gold-Stitch Denim</div>
+        <div class="prod-cat">Denim</div>
+        <div class="prod-price">₹1599</div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          <span class="badge">Trending</span>
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&q=80" alt="Chain accessory set">
+        </div>
+        <div class="prod-name">Aurelle Chain Set</div>
+        <div class="prod-cat">Accessories</div>
+        <div class="prod-price">₹499</div>
+      </div>
+    </div>
+    <div class="center-cta">
+      <a href="#" class="btn btn-outline">View Full Collection</a>
+    </div>
+  </div>
+</section>
+
+<section id="lookbook">
+  <div class="wrap">
+    <div class="editorial">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80" alt="Model wearing Aurelle outfit">
+      <div>
+        <div class="eyebrow">The lookbook</div>
+        <h2>Outfits built for your camera roll, not just your closet.</h2>
+        <p>Every Aurelle drop is styled by our in-house team so you never have to guess what goes with what. Mix, match, repeat — we've basically done the outfit planning for you.</p>
+        <a href="#" class="btn btn-gold">See Full Lookbook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="qr-tool" class="qr-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Aurelle QR Studio</div>
+      <h2>Turn any link into a golden ticket</h2>
+      <p>Generate a branded QR code for your outfit link, discount code, Instagram, or payment page — free, instant, and yours to keep.</p>
+    </div>
+
+    <div class="qr-shell">
+      <div class="qr-controls">
+        <div class="qr-tabs" role="tablist" aria-label="QR content type">
+          <button class="qr-tab active" data-type="url" type="button">Link</button>
+          <button class="qr-tab" data-type="text" type="button">Text</button>
+          <button class="qr-tab" data-type="wifi" type="button">Wi-Fi</button>
+          <button class="qr-tab" data-type="social" type="button">Social</button>
+        </div>
+
+        <div id="field-url">
+          <label for="qr-input-url">Website or product link</label>
+          <input type="url" id="qr-input-url" placeholder="https://aurelle.com/product/gilded-top">
+        </div>
+
+        <div id="field-text" style="display:none;">
+          <label for="qr-input-text">Coupon code or message</label>
+          <input type="text" id="qr-input-text" placeholder="GOLD20 — 20% off your first order">
+        </div>
+
+        <div id="field-wifi" style="display:none;">
+          <label for="wifi-ssid">Store Wi-Fi name</label>
+          <input type="text" id="wifi-ssid" placeholder="Aurelle-Guest">
+          <label for="wifi-pass">Password</label>
+          <input type="text" id="wifi-pass" placeholder="welcometoaurelle">
+        </div>
+
+        <div id="field-social" style="display:none;">
+          <label for="qr-input-social">Instagram / TikTok handle or URL</label>
+          <input type="text" id="qr-input-social" placeholder="instagram.com/aurelle.store">
+        </div>
+
+        <label>Foreground &amp; background</label>
+        <div class="qr-row">
+          <div class="color-input">
+            <input type="color" id="qr-fg" value="#1c1a14">
+            <span>Pattern</span>
+          </div>
+          <div class="color-input">
+            <input type="color" id="qr-bg" value="#ffffff">
+            <span>Background</span>
+          </div>
+        </div>
+
+        <label for="qr-size">Size</label>
+        <select id="qr-size">
+          <option value="180">Small — 180px</option>
+          <option value="240" selected>Medium — 240px</option>
+          <option value="320">Large — 320px</option>
+          <option value="400">Print — 400px</option>
+        </select>
+
+        <button class="qr-generate" id="qr-generate-btn" type="button">Generate QR Code</button>
+        <p class="qr-hint">Tip: use Print size for hang-tags and packaging inserts. Codes are generated in your browser — nothing is uploaded to a server.</p>
+      </div>
+
+      <div class="qr-preview">
+        <div class="qr-card">
+          <div id="qrcode"></div>
+          <div class="qr-brand">AUR<em>ELLE</em> · scan to shop</div>
+        </div>
+        <div class="qr-actions">
+          <button id="qr-download" type="button">Download PNG</button>
+          <button id="qr-reset" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="perks" class="perks">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why Aurelle</div>
+      <h2>Good clothes shouldn't cost a paycheck</h2>
+    </div>
+    <div class="perk-grid">
+      <div class="perk">
+        <div class="num">01</div>
+        <h3>Trend-speed drops</h3>
+        <p>New styles land every Friday, straight off what's trending — no six-month fashion lag.</p>
+      </div>
+      <div class="perk">
+        <div class="num">02</div>
+        <h3>Real girl pricing</h3>
+        <p>Most pieces sit between ₹399–₹1599. Look rich, spend smart.</p>
+      </div>
+      <div class="perk">
+        <div class="num">03</div>
+        <h3>Easy 7-day returns</h3>
+        <p>Didn't hit right? Scan the QR code on your packing slip and returns take under two minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="newsletter">
+  <div class="wrap">
+    <h2>Get first dibs on new drops</h2>
+    <p>Join the list for early access, restock alerts, and subscriber-only discount codes.</p>
+    <form class="news-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='You\'re in ✓';">
+      <input type="email" placeholder="you@email.com" required>
+      <button type="submit">Join</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">AUR<em>ELLE</em></div>
+        <p>Trendy, affordable clothing and accessories for Gen Z girls — plus a free QR Studio to help you share it all.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <a href="#shop">Tops</a>
+        <a href="#shop">Dresses</a>
+        <a href="#shop">Denim</a>
+        <a href="#shop">Accessories</a>
+      </div>
+      <div class="foot-col">
+        <h4>Help</h4>
+        <a href="#">Track Order</a>
+        <a href="#">Returns</a>
+        <a href="#">Size Guide</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Tools</h4>
+        <a href="#qr-tool">QR Studio</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#perks">Student Discount</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Aurelle. All rights reserved.</span>
+      <div class="foot-social">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- tab switching ----
+  const tabs = document.querySelectorAll('.qr-tab');
+  const fields = {
+    url: document.getElementById('field-url'),
+    text: document.getElementById('field-text'),
+    wifi: document.getElementById('field-wifi'),
+    social: document.getElementById('field-social'),
+  };
+  let currentType = 'url';
+  tabs.forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      currentType = tab.dataset.type;
+      Object.values(fields).forEach(f=>f.style.display='none');
+      fields[currentType].style.display='block';
+    });
+  });
+
+  // ---- QR generation ----
+  let qr = null;
+  const qrContainer = document.getElementById('qrcode');
+
+  function buildPayload(){
+    if(currentType==='url'){
+      const v = document.getElementById('qr-input-url').value.trim();
+      return v || 'https://aurelle.com';
+    }
+    if(currentType==='text'){
+      const v = document.getElementById('qr-input-text').value.trim();
+      return v || 'Welcome to Aurelle';
+    }
+    if(currentType==='social'){
+      let v = document.getElementById('qr-input-social').value.trim();
+      if(!v) v = 'instagram.com/aurelle.store';
+      if(!/^https?:\/\//i.test(v)) v = 'https://' + v;
+      return v;
+    }
+    if(currentType==='wifi'){
+      const ssid = document.getElementById('wifi-ssid').value.trim() || 'Aurelle-Guest';
+      const pass = document.getElementById('wifi-pass').value.trim() || '';
+      return `WIFI:T:WPA;S:${ssid};P:${pass};;`;
+    }
+    return 'https://aurelle.com';
+  }
+
+  function generate(){
+    const size = parseInt(document.getElementById('qr-size').value, 10);
+    const fg = document.getElementById('qr-fg').value;
+    const bg = document.getElementById('qr-bg').value;
+    const text = buildPayload();
+
+    qrContainer.innerHTML = '';
+    qr = new QRCode(qrContainer, {
+      text: text,
+      width: size,
+      height: size,
+      colorDark: fg,
+      colorLight: bg,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+
+  document.getElementById('qr-generate-btn').addEventListener('click', generate);
+
+  document.getElementById('qr-download').addEventListener('click', ()=>{
+    const img = qrContainer.querySelector('img');
+    const canvas = qrContainer.querySelector('canvas');
+    const link = document.createElement('a');
+    link.download = 'aurelle-qr-code.png';
+    if(img && img.src){
+      link.href = img.src;
+    } else if(canvas){
+      link.href = canvas.toDataURL('image/png');
+    } else {
+      return;
+    }
+    link.click();
+  });
+
+  document.getElementById('qr-reset').addEventListener('click', ()=>{
+    document.getElementById('qr-input-url').value='';
+    document.getElementById('qr-input-text').value='';
+    document.getElementById('qr-input-social').value='';
+    document.getElementById('wifi-ssid').value='';
+    document.getElementById('wifi-pass').value='';
+    document.getElementById('qr-fg').value='#1c1a14';
+    document.getElementById('qr-bg').value='#ffffff';
+    document.getElementById('qr-size').value='240';
+    qrContainer.innerHTML = '';
+  });
+
+  // generate a default code on load
+  window.addEventListener('DOMContentLoaded', generate);
+</script>
+
+</body>
+</html>
